@@ -1,0 +1,67 @@
+REPOSITORY TITLE: Blinkit-Sales-Performance-Analysis
+
+REPOSITORY DESCRIPTION: 
+A comprehensive Power BI dashboard analyzing sales, customer satisfaction, and inventory distribution for Blinkit. This repository includes data transformation steps, DAX modeling, and visual architecture for e-commerce performance tracking.
+
+--------------------------------------------------
+FILE: README.txt
+--------------------------------------------------
+
+PROJECT OVERVIEW
+The Blinkit Sales Analysis project focuses on providing actionable insights into India's last-minute delivery app operations. It evaluates key performance indicators (KPIs) like total revenue and average ratings while segmenting data by outlet characteristics and product types.
+
+CORE KPIS (Based on Dashboard)
+- Total Sales: $1.20M [cite: image_a10b19.png]
+- Average Sales: $141 [cite: image_a10b19.png]
+- Number of Items: 8,523 [cite: image_a10b19.png]
+- Average Rating: 3.9 [cite: image_a10b19.png]
+
+IMPLEMENTATION STEPS
+1. Data Cleaning & Transformation:
+   - Used Power Query to standardize categorical data (e.g., merging fat content variations).
+   - Handled null values in Item Visibility and Ratings.
+2. DAX Modeling:
+   - Created measures for Total Sales, Avg Sales, and Item Counts.
+   - Implemented Field Parameters to switch dashboard visuals between different core metrics.
+3. Visual Architecture:
+   - Outlet Establishment: A line chart showing sales trends from 2010 to 2020, peaking in 2018 at $205K. [cite: image_a10b19.png]
+   - Fat Content Analysis: A donut chart highlighting that Regular fat items account for 64.6% of sales. [cite: image_a10b19.png]
+   - Outlet Type Table: A matrix comparing Total Sales, Item Count, Avg Sales, and Ratings across Grocery Stores and Supermarkets. [cite: image_a10b19.png]
+   - Item Type Distribution: A horizontal bar chart identifying top-performing categories like Fruits, Snacks, and Household items. [cite: image_a10b19.png]
+4. Interactivity:
+   - Added custom slicers for Outlet Location Type (Tier 1, 2, 3), Outlet Size, and Item Type. [cite: image_a10b19.png]
+
+VISUAL REFERENCE
+The dashboard follows a vibrant Yellow and Green theme consistent with the Blinkit brand, as seen in the reference file image_a10b19.png. [cite: image_a10b19.png]
+
+--------------------------------------------------
+FILE: DAX_MEASURES.txt
+--------------------------------------------------
+
+-- CORE PERFORMANCE MEASURES --
+
+Total Sales = 
+SUM('BlinkIT_Data'[Sales])
+-- Calculates total revenue across all transactions.
+
+Average Sales = 
+AVERAGE('BlinkIT_Data'[Sales])
+-- Returns the mean value of sales per transaction.
+
+Number of Items = 
+COUNTROWS('BlinkIT_Data')
+-- Counts the total volume of inventory items sold.
+
+Average Rating = 
+AVERAGE('BlinkIT_Data'[Rating])
+-- Provides a baseline for customer satisfaction.
+
+-- DYNAMIC METRIC SWITCHER (Field Parameter) --
+
+Metrics Slicer = {
+    ("Total Sales", NAMEOF('BlinkIT_Data'[Total Sales]), 0),
+    ("Avg Sales", NAMEOF('BlinkIT_Data'[Avg Sales]), 1),
+    ("No of Items", NAMEOF('BlinkIT_Data'[No of Items]), 2),
+    ("Avg Rating", NAMEOF('BlinkIT_Data'[Avg Rating]), 3)
+}
+-- Enables users to toggle the dashboard between different KPI views.
